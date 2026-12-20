@@ -1,0 +1,41 @@
+{
+  "duration": 15,
+  "demo": true,
+  "voice": null,
+  "srt": "sample.srt",
+  "chapters": [
+    { "start": 0, "title": "包裹去哪儿了？" },
+    { "start": 5, "title": "核对门牌" },
+    { "start": 10, "title": "重新派送" }
+  ],
+  "shots": [
+    { "id": "send", "start": 0, "marks": { "launch": 0.72, "stop": 3.12 } },
+    { "id": "check", "start": 5, "marks": { "inspect": 5.28, "correct": 7.6 } },
+    { "id": "deliver", "start": 10, "marks": { "move": 10.38, "arrive": 13.1 } }
+  ],
+  "sounds": [
+    { "at": 0.87, "type": "wheel", "db": -23 },
+    { "at": 3.14, "type": "tap", "db": -14 },
+    { "at": 5.46, "type": "swish", "db": -26 },
+    { "at": 7.8, "type": "key", "db": -18 },
+    { "at": 8.09, "type": "bell", "pitch": 659.25, "db": -21 },
+    { "at": 10.6, "type": "wheel", "db": -23 },
+    { "at": 13.11, "type": "bell", "pitch": 659.25, "db": -21 },
+    { "at": 13.43, "type": "bell", "pitch": 830.61, "db": -21 }
+  ],
+  "music": {
+    "mode": "compose",
+    "seed": 17,
+    "entry": 3.4,
+    "end": 14.82,
+    "bpm": 86,
+    "fade_in": 0.9,
+    "fade_out": 1.15,
+    "db": -3,
+    "sections": [
+      [0, "light"],
+      [2.5, "pulse"]
+    ],
+    "reason": "包裹被退回，音乐才进入。签收时以两颗提示音收束。"
+  }
+}

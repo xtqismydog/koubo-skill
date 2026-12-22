@@ -1,11 +1,20 @@
 """Decode the actual MP4. Machine checks are separate from listening and visual review."""
 
+import hashlib
 import subprocess as sp
 import json, math
 import numpy as np
 from PIL import Image
 from audio import read, sr
 from timing import pace
+
+
+def checksum(movie):
+    digest = hashlib.sha256()
+    with movie.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def check(out, d, movie, w, first, last):
@@ -135,6 +144,7 @@ def check(out, d, movie, w, first, last):
         check=True,
     )
     report = {
+        "movie_sha256": checksum(movie),
         "decoded_frames": count,
         "duration": [vid["duration"], au["duration"]],
         "audio_correlations": sync,

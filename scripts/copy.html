@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复制发布文案</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf5e9;color:#142d42;margin:0;font:17px/1.7 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:770px;margin:auto;padding:clamp(12px,4vw,38px)}
+section{border:1px solid #ded7c7;background:#fffdf8;margin-bottom:17px;padding:18px clamp(14px,3vw,24px);border-radius:16px}
+section:first-of-type{border-top:5px solid #2458c6}
+header{display:flex;justify-content:space-between;gap:6px;align-items:center;color:#2458c6}
+button{font:inherit;font-size:15px;border:0;border-radius:9px;padding:7px 14px;background:#19374b;color:white;cursor:pointer}
+button:hover{background:#2458c6}
+button.ok{background:#087856}
+p{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;margin:14px 0 0}
+#p0{font-size:clamp(20px,4vw,28px);font-weight:bold}
+aside{color:#8e4324;margin:0 0 16px}
+</style>
+<main>
+<!-- cards -->
+<div role="status" aria-live="polite"></div>
+</main>
+<script>
+const statusLine = document.querySelector('[role="status"]');
+for(const button of document.querySelectorAll("button")){
+  const label = button.textContent;
+  const p = document.getElementById(button.getAttribute("aria-controls"));
+  let timer;
+  button.onclick = async () => {
+    statusLine.textContent = "";
+    let success = false;
+    try {
+      await navigator.clipboard.writeText(p.textContent);
+      success = true;
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(p);
+      try { success = document.execCommand("copy"); } catch {}
+      if(success) selection.removeAllRanges();
+    }
+    if (!success) {
+      statusLine.textContent = "已选中文字，请按 Ctrl+C 或 ⌘C，手机可长按复制。";
+      return;
+    }
+    button.textContent = "已复制";
+    button.classList.add("ok");
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = label;
+      button.classList.remove("ok");
+    }, 1600);
+  };
+}
+</script>
+</html>

@@ -14,6 +14,13 @@ def main():
     ap.add_argument("--width", type=int, choices=(360, 540, 720, 1080), default=1080)
     ap.add_argument("--range", type=float, nargs=2, metavar=("FROM", "TO"))
     ap.add_argument("--encoder", choices=["libx264", "h264_nvenc"], default="libx264")
+    ap.add_argument(
+        "--publish",
+        type=Path,
+        metavar="POST",
+        help="Build local delivery after review checks",
+    )
+    ap.add_argument("--draw", type=Path, help="Trusted local cover.cjs for --publish")
     a = ap.parse_args()
     base = a.film.resolve().parent
     out = a.out.resolve()
@@ -21,6 +28,10 @@ def main():
     if not (base / "scenes.cjs").is_file():
         raise ValueError("Author scenes.cjs first")
     demo = d.get("demo", False)
+    if a.draw and not a.publish:
+        ap.error("--draw needs --publish")
+    if a.publish and (a.range or (not demo and a.width != 1080)):
+        ap.error("Use --publish only for a full master or the complete demo")
     if not demo and not d.get("voice"):
         raise ValueError(
             "No narration. Use demo:true only for a clearly marked storyboard."
@@ -85,6 +96,10 @@ def main():
     )
     check(out, d, movie, a.width, first, last)
     print("Review encoded motion, timing and mix before delivery:", movie)
+    if a.publish:
+        from publish import build
+
+        build(out, a.publish, out / "delivery", draw=a.draw)
 
 
 if __name__ == "__main__":

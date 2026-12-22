@@ -11,11 +11,11 @@ python scripts/setup.py
 安装脚本使用当前目录下的 .venv 和 node_modules。首次联网安装依赖，之后用 python scripts/setup.py --check 检查。无需登录或配置模型密钥。下文的 PY 换成上一步实际输出的 Python 路径，Windows 一般为 .venv/Scripts/python.exe，macOS、Linux 一般为 .venv/bin/python。路径有空格请加引号，在 PowerShell 用 & 调用带引号的程序路径。
 
 ~~~sh
-PY -B tests/test_workflow.py
-PY -B scripts/produce.py example/film.json out/check --width 360
+PY -B -m unittest discover -s tests
+PY -B scripts/produce.py example/film.json out/check --width 360 --publish example/post.json --draw example/cover.cjs
 ~~~
 
-每次指定**尚不存在**的工作目录。脚本不会覆盖上次产物。示例用模拟时轴，只有器乐、音效和字幕，无真人。检查 out/check/sample.mp4 和 review.json。没有中文字体时安装适用的字体或把 film.json 的 font 设为本机确实安装的中文字体家族名。实际检查文字，避免方框。
+每次指定**尚不存在**的工作目录。脚本不会覆盖上次产物。示例用模拟时轴，只有器乐、音效和字幕，无真人。检查 out/check/sample.mp4、review.json、delivery/demo_only 下的五个文件和 delivery/复制文案.html。没有中文字体时安装适用的字体或把 film.json 和 post.json 的 font 设为本机确实安装的中文字体家族名。实际检查文字，避免方框。
 
 ## 本期素材
 
@@ -49,3 +49,5 @@ PY scripts/produce.py PROJECT/edit/film.json PROJECT/work/master
 - 整片有 captions.srt。voice.wav、effects.wav、music.wav 从零对齐，mix.wav 为混音母带。关闭音轨时对应分轨为静音。music-placement.md、mix.json 和 timeline.json 留给下一轮修订。
 - review.json 写入实际解码帧数、流时长、编码前后音频采样相关、响度、真峰、可疑闪帧和单色画面。frames-*.jpg 按 frame_numbers_in_order 抽样检查。高相关只能证明编码后与混音母带一致，不能说明字幕或动作跟准了发音。检测到异常先检查实际视频。
 - 仅保留验证通过的文件作为当前交付。把失败重试和检查片留在工作目录。不要提交本期人声、参考音频、个人预设、真实工程、字幕和诊断日志。
+
+整片检查后继续按[发布包流程](publishing.md)运行 publish.py。已备好文案、话题证据和封面时，可在全片命令末尾加 `--publish PROJECT/edit/post.json --draw PROJECT/edit/cover.cjs`。该参数只写本地文件。组包失败时已经渲染的影片仍可用，修好后单跑 publish.py。

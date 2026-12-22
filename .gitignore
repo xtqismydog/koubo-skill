@@ -10,5 +10,16 @@ __pycache__/
 *.mp4
 out/
 build/
+# Keep working files and local delivery bundles out of the public skill.
+publish_ready/
+delivery/
+demo_only/
+topic-metrics.json
+publishing-package.md
+复制文案.html
+cover.final.png
+cover.landscape.png
+post.json
+!example/post.json
 .env*
 .DS_Store
